@@ -23,7 +23,9 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Start dependencies:
+TLS termination is handled by Nginx. Place your certs at `certs/tls.crt` and `certs/tls.key`.
+
+Start dependencies and API (builds FastAPI container on port 8080):
 ```bash
 docker-compose up -d
 ```
@@ -38,15 +40,9 @@ Seed demo data:
 python scripts/seed.py
 ```
 
-Start API:
-```bash
-uvicorn app.main:app --reload
-```
+API is available at https://localhost (TLS via Nginx).
 
-Start Celery worker + beat:
-```bash
-celery -A app.tasks.celery_app.celery_app worker --beat --loglevel=info
-```
+Celery worker + beat are included as compose services.
 
 ## Notes
 - Tag filters use PostgreSQL array overlap queries.
